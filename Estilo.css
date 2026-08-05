@@ -1,0 +1,164 @@
+/* --- ESTILOS GENERALES Y LAYOUT --- */
+        :root {
+            /* Definimos los colores base originales como variables CSS */
+            --color-pink: #f80099;
+            --color-cyan: #00e0f8;
+            --color-green: #00f89d;
+            --background-color: #000;
+        }
+
+        body {
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        /* --- CONTENEDOR DE LA GUIRNALDA --- */
+        .light-strand {
+            width: 100%;
+            display: flex;
+            justify-content: center; /* Centra las luces en pantallas anchas */
+            padding-top: 20px;
+            /* La línea negra sutil donde "cuelgan" las luces */
+            border-top: 2px solid #222;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* --- ESTILOS DE UNA LUZ INDIVIDUAL --- */
+        .light {
+            width: 12px;
+            height: 30px;
+            border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+            margin: 0 4px; /* Espacio entre luces */
+            position: relative;
+            transform-origin: center top;
+            /* El color base por defecto de la bombilla apagada (o base oscura) */
+            background-color: #333;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tapa negra de la bombilla (el casquillo) */
+        .light::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 6px;
+            background: #111;
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        /* --- CLASES DE COLOR --- */
+        /* Estas clases se aplican a las luces en un patrón repetitivo */
+        
+        .light.pink {
+            background-color: var(--color-pink);
+            /* Sombra interna para el efecto de bombilla */
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.4) inset;
+        }
+
+        .light.cyan {
+            background-color: var(--color-cyan);
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.4) inset;
+        }
+
+        .light.green {
+            background-color: var(--color-green);
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.4) inset;
+        }
+
+        /* --- ANIMACIÓN DE PARPADEO (Blink) --- */
+        
+        /* 1. Definimos la animación */
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+                /* El brillo externo (resplandor de neón) es máximo aquí */
+                box-shadow: 
+                    0 0 15px 4px currentcolor, /* currentcolor toma el color del background-color de la clase (.pink, .cyan, etc.) */
+                    0 0 30px 8px currentcolor,
+                    0 0 50px 12px rgba(255, 255, 255, 0.3); /* Un toque de brillo blanco central */
+            }
+            50% {
+                opacity: 0.2; /* El estado "apagado" pero aún visible */
+                box-shadow: 0 0 1px 0px currentcolor; /* Brillo mínimo */
+            }
+        }
+
+        /* 2. Aplicamos la animación a todas las luces */
+        .light {
+            animation: blink 1.2s infinite ease-in-out;
+        }
+
+        /* 3. Introducimos retrasos (delays) para el efecto de parpadeo aleatorio */
+        /* Luces Rosas: parpadean primero */
+        .light.pink {
+            animation-delay: 0s;
+        }
+
+        /* Luces Cian: un poco después */
+        .light.cyan {
+            animation-delay: 0.4s;
+        }
+
+        /* Luces Verdes: las últimas */
+        .light.green {
+            animation-delay: 0.8s;
+        }
+
+        /* --- CONTROLES --- */
+        #controls-container {
+            margin-top: auto; /* Empuja el panel de control al final */
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        button#color-modulator {
+            background-color: #222;
+            color: #eee;
+            border: 2px solid #555;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        button#color-modulator:hover {
+            background-color: #333;
+            border-color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        button#color-modulator:active {
+            transform: translateY(1px);
+        }
+
+        p#current-palette-desc {
+            color: #888;
+            margin: 0;
+            font-size: 14px;
+        }
